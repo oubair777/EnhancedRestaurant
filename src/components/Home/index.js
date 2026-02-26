@@ -7,8 +7,15 @@ import CartContext from '../../context/CartContext'
 
 import './index.css'
 
+const apiStatusConstants = {
+  initial: 'INITIAL',
+  inProgress: 'IN_PROGRESS',
+  success: 'SUCCESS',
+  failure: 'FAILURE',
+}
+
 const Home = () => {
-  const [isLoading, setIsLoading] = useState(true)
+  const [apiStatus, setApiStatus] = useState(apiStatusConstants.initial)
   const [response, setResponse] = useState([])
   const [activeCategoryId, setActiveCategoryId] = useState('')
 
@@ -34,26 +41,31 @@ const Home = () => {
     }))
 
   const fetchRestaurantApi = async () => {
-    const api = 'https://apis2.ccbp.in/restaurant-app/restaurant-menu-list-details'
-    const apiResponse = await fetch(api)
-    const data = await apiResponse.json()
-    const updatedData = getUpdatedData(data[0].table_menu_list)
-    setResponse(updatedData)
-    setRestaurantName(data[0].restaurant_name)
-    setActiveCategoryId(updatedData[0].menuCategoryId)
-    setIsLoading(false)
+    setApiStatus(apiStatusConstants.inProgress)
+    const api =
+      'https://apis2.ccbp.in/restaurant-app/restaurant-menu-list-details'
+
+    try {
+      const apiResponse = await fetch(api)
+      const data = await apiResponse.json()
+      const updatedData = getUpdatedData(data[0].table_menu_list)
+      setResponse(updatedData)
+      setRestaurantName(data[0].restaurant_name)
+      setActiveCategoryId(updatedData[0].menuCategoryId)
+      setApiStatus(apiStatusConstants.success)
+    } catch (error) {
+      setApiStatus(apiStatusConstants.failure)
+    }
   }
 
   useEffect(() => {
     fetchRestaurantApi()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onUpdateActiveCategoryIdx = menuCategoryId =>
     setActiveCategoryId(menuCategoryId)
 
   const addItemToCart = () => {}
-
   const removeItemFromCart = () => {}
 
   const renderTabMenuList = () =>
@@ -82,9 +94,13 @@ const Home = () => {
     })
 
   const renderDishes = () => {
-    const {categoryDishes} = response.find(
+    const category = response.find(
       eachCategory => eachCategory.menuCategoryId === activeCategoryId,
     )
+
+    if (!category) return null
+
+    const {categoryDishes} = category
 
     return (
       <ul className="m-0 d-flex flex-column dishes-list-container">
@@ -106,15 +122,37 @@ const Home = () => {
     </div>
   )
 
-  return isLoading ? (
-    renderSpinner()
-  ) : (
-    <div className="home-background">
-      <Header cartItems={cartList} />
-      <ul className="m-0 ps-0 d-flex tab-container">{renderTabMenuList()}</ul>
-      {renderDishes()}
+  const renderFailureView = () => (
+    <div className="failure-view">
+      <p>Failed to fetch data. Please try again.</p>
+      <button type="button" onClick={fetchRestaurantApi}>
+        Retry
+      </button>
     </div>
   )
+
+  const renderContent = () => {
+    switch (apiStatus) {
+      case apiStatusConstants.inProgress:
+        return renderSpinner()
+      case apiStatusConstants.success:
+        return (
+          <div className="home-background">
+            <Header cartItems={cartList} />
+            <ul className="m-0 ps-0 d-flex tab-container">
+              {renderTabMenuList()}
+            </ul>
+            {renderDishes()}
+          </div>
+        )
+      case apiStatusConstants.failure:
+        return renderFailureView()
+      default:
+        return null
+    }
+  }
+
+  return renderContent()
 }
 
 export default Home

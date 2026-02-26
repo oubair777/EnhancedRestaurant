@@ -1,8 +1,6 @@
 import {useContext} from 'react'
-import {FaRegTrashAlt} from 'react-icons/fa'
-
+import {FaTrash} from 'react-icons/fa'
 import CartContext from '../../context/CartContext'
-
 import './index.css'
 
 const CartItem = ({cartItemDetails}) => {
@@ -10,46 +8,49 @@ const CartItem = ({cartItemDetails}) => {
     dishId,
     dishName,
     dishImage,
-    quantity,
-    dishCurrency,
     dishPrice,
+    dishCurrency,
+    quantity,
   } = cartItemDetails
+
   const {
     incrementCartItemQuantity,
     decrementCartItemQuantity,
     removeCartItem,
   } = useContext(CartContext)
 
-  const onIncreaseQty = () => incrementCartItemQuantity(dishId)
+  const onIncrement = () => incrementCartItemQuantity(dishId)
 
-  const onDecreaseQty = () => decrementCartItemQuantity(dishId)
+  const onDecrement = () => decrementCartItemQuantity(dishId)
 
-  const onRemoveCartItem = () => removeCartItem(dishId)
+  const onRemove = () => removeCartItem(dishId)
 
   return (
-    <li className="cart-item-container">
-      <img className="cart-item-image" src={dishImage} alt={dishName} />
+    <li className="cart-item">
+      <img src={dishImage} alt={dishName} className="cart-item-image" />
+
       <div className="cart-item-details">
-        <p className="cart-item-name mb-1">{dishName}</p>
-        <p className="dish-currency-price mt-0 mb-2">
-          {dishCurrency} {(quantity * dishPrice).toFixed(2)}
+        <p className="cart-item-name">{dishName}</p>
+
+        <p className="cart-item-price">
+          {dishCurrency} {dishPrice * quantity}
         </p>
-        <div className="control-btn-group">
-          <button type="button" className="control-btn" onClick={onDecreaseQty}>
+
+        <div className="quantity-container">
+          <button type="button" onClick={onDecrement} className="quantity-btn">
             -
           </button>
+
           <p className="cart-item-quantity">{quantity}</p>
-          <button type="button" className="control-btn" onClick={onIncreaseQty}>
+
+          <button type="button" onClick={onIncrement} className="quantity-btn">
             +
           </button>
         </div>
       </div>
-      <button
-        type="button"
-        className="remove-btn text-danger align-self-center"
-        onClick={onRemoveCartItem}
-      >
-        <FaRegTrashAlt />
+
+      <button type="button" onClick={onRemove} className="remove-btn">
+        <FaTrash />
       </button>
     </li>
   )

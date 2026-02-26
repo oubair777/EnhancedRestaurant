@@ -1,65 +1,67 @@
 .nav-header {
-  box-shadow: 0px 10px 10px -15px #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.nav-header a {
+.logo-link {
   text-decoration: none;
 }
 
 .logo-heading {
-  font-family: 'Roboto';
+  font-size: 22px;
   font-weight: 600;
-  font-size: 35px;
-  color: #1f1f1f;
+  color: #1e293b;
 }
 
-@media screen and (max-width: 576px) {
-  .logo-heading {
-    font-size: 25px;
-  }
+.nav-right-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .my-orders-text {
-  font-family: 'Roboto';
   font-weight: 500;
-  font-size: 18px;
-  color: #585555;
+  color: #334155;
+}
+
+.cart-link {
   text-decoration: none;
 }
 
-.cart-icon-link {
+.cart-icon-container {
   position: relative;
-}
-
-.cart-icon-button {
-  border: none;
-  outline: none;
-  background-color: transparent;
-  padding: 0;
+  cursor: pointer;
 }
 
 .cart-icon {
-  font-size: 35px;
-  color: #585555;
+  font-size: 24px;
+  color: #1e293b;
 }
 
 .cart-count-badge {
-  background-color: #ff6347;
   position: absolute;
-  top: -13px;
-  right: -8px;
-  height: 25px;
-  min-width: 25px;
+  top: -8px;
+  right: -10px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 2px 6px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
 }
 
-.cart-count {
-  text-align: center;
-  color: #ffff;
-  font-family: 'Roboto';
-  font-weight: 500;
-  font-size: 12px;
-  margin: 0;
+.logout-button {
+  background-color: #ef4444;
+  border: none;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background-color: #dc2626;
 }

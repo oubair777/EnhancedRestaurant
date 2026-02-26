@@ -1,53 +1,49 @@
 import {useContext} from 'react'
-
 import Header from '../Header'
 import CartItem from '../CartItem'
-
 import CartContext from '../../context/CartContext'
-
 import './index.css'
 
 const Cart = () => {
   const {cartList, removeAllCartItems} = useContext(CartContext)
 
-  const renderEmptyView = () => (
-    <div className="m-auto d-flex flex-column align-items-center">
+  const renderEmptyCart = () => (
+    <div className="empty-cart-container">
       <img
         src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-empty-cart-img.png"
-        alt="empty view"
-        className="empty-view-image"
+        alt="empty cart"
+        className="empty-cart-img"
       />
-      <p className="empty-description">Your cart is Empty.</p>
+      <h2>Your Cart is Empty</h2>
     </div>
   )
 
   const renderCartItems = () => (
-    <>
-      <div className="cart-items-header d-flex align-items-center justify-content-between">
-        <h1>Cart Items</h1>
+    <div className="cart-container">
+      <div className="cart-header">
+        <h2>My Cart</h2>
         <button
           type="button"
-          className="remove-all-btn text-primary"
+          className="remove-all-btn"
           onClick={removeAllCartItems}
         >
           Remove All
         </button>
       </div>
-      <ul className="ps-0 d-flex flex-column align-items-center">
-        {cartList.map(dish => (
-          <CartItem key={dish.dishId} cartItemDetails={dish} />
+
+      <ul className="cart-list">
+        {cartList.map(eachItem => (
+          <CartItem key={eachItem.dishId} cartItemDetails={eachItem} />
         ))}
       </ul>
-    </>
+    </div>
   )
 
   return (
-    <div className="cart-page-container d-flex flex-column">
+    <>
       <Header />
-      <div className="cart-body-container d-flex flex-column">
-        {cartList.length === 0 ? renderEmptyView() : renderCartItems()}
-      </div>
-    </div>
+      {cartList.length === 0 ? renderEmptyCart() : renderCartItems()}
+    </>
   )
 }
 

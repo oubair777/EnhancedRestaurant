@@ -11,12 +11,14 @@ import CartContext from './context/CartContext'
 
 import './App.css'
 
-// write your code here
 const App = () => {
   const [cartList, setCartList] = useState([])
   const [restaurantName, setRestaurantName] = useState('')
-
   const addCartItem = dish => {
+    if (!dish.quantity || dish.quantity <= 0) {
+      return
+    }
+
     const isAlreadyExists = cartList.find(item => item.dishId === dish.dishId)
 
     if (!isAlreadyExists) {
