@@ -19,7 +19,9 @@ const Home = () => {
   const [response, setResponse] = useState([])
   const [activeCategoryId, setActiveCategoryId] = useState('')
 
-  const {cartList, setRestaurantName} = useContext(CartContext)
+  const {cartList, setRestaurantName, addCartItem, removeCartItem} = useContext(
+    CartContext,
+  )
 
   const getUpdatedData = tableMenuList =>
     tableMenuList.map(eachMenu => ({
@@ -65,9 +67,6 @@ const Home = () => {
   const onUpdateActiveCategoryIdx = menuCategoryId =>
     setActiveCategoryId(menuCategoryId)
 
-  const addItemToCart = () => {}
-  const removeItemFromCart = () => {}
-
   const renderTabMenuList = () =>
     response.map(eachCategory => {
       const onClickHandler = () =>
@@ -98,8 +97,6 @@ const Home = () => {
       eachCategory => eachCategory.menuCategoryId === activeCategoryId,
     )
 
-    if (!category) return null
-
     const {categoryDishes} = category
 
     return (
@@ -108,8 +105,8 @@ const Home = () => {
           <DishItem
             key={eachDish.dishId}
             dishDetails={eachDish}
-            addItemToCart={addItemToCart}
-            removeItemFromCart={removeItemFromCart}
+            addItemToCart={addCartItem}
+            removeItemFromCart={removeCartItem}
           />
         ))}
       </ul>

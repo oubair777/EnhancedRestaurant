@@ -17,7 +17,10 @@ const Header = props => {
   }
 
   const getCartItemsCount = () =>
-    cartList.reduce((acc, eachItem) => acc + eachItem.quantity, 0)
+    cartList.reduce(
+      (acc, eachItem) => acc + (eachItem.cartCount || eachItem.quantity || 0),
+      0,
+    )
 
   return (
     <nav className="nav-header">
@@ -34,10 +37,14 @@ const Header = props => {
         </Link>
 
         <Link to="/cart" className="cart-link">
-          <div className="cart-icon-container">
+          <button
+            type="button"
+            data-testid="cart"
+            className="cart-icon-container"
+          >
             <AiOutlineShoppingCart className="cart-icon" />
             <span className="cart-count-badge">{getCartItemsCount()}</span>
-          </div>
+          </button>
         </Link>
 
         <button type="button" className="logout-button" onClick={onLogout}>
